@@ -5,7 +5,7 @@
   background-color: #050508 !important;
 }
 
-/* === Apply forest image to backdropContainer (Jellyfin background layer) === */
+/* === Apply forest image with gradient to backdropContainer (Jellyfin background layer) === */
 .backdropContainer {
   background: linear-gradient(to bottom, rgba(5,5,8,0.4) 0%, rgba(5,5,8,0.15) 30%, rgba(5,5,8,0.05) 60%, transparent 100%),
     url('https://cdn.jsdelivr.net/gh/digodps/jellyfin-themes@main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
@@ -16,6 +16,20 @@
   left: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
+}
+
+/* === Storm gradient overlay (injected by JS in LoginDisclaimer) === */
+.skinBody::before {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(to bottom, rgba(5,5,8,0.4) 0%, rgba(5,5,8,0.15) 30%, rgba(5,5,8,0.05) 60%, transparent 100%),
+    url('https://cdn.jsdelivr.net/gh/digodps/jellyfin-themes@main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
 }
 
 /* === Section Titles === */
