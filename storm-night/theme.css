@@ -6,25 +6,6 @@
   background: url('https://raw.githubusercontent.com/digodps/jellyfin-themes/main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
 }
 
-/* === Dark gradient overlay via skinBody pseudo-element === */
-.skinBody::before {
-  content: '' !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  background: linear-gradient(to bottom, rgba(2,2,4,0.75) 0%, rgba(2,2,4,0.15) 35%, rgba(2,2,4,0.03) 70%, transparent 100%) !important;
-  pointer-events: none !important;
-  z-index: 9000 !important;
-}
-
-.skinBody,
-.mainAnimatedPages {
-  position: relative !important;
-  z-index: 1 !important;
-}
-
 /* === Section Titles === */
 .sectionTitle {
   color: #ffffff !important;
