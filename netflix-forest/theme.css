@@ -155,3 +155,7 @@ a:hover { color: var(--accent) !important; }
 .card:focus { transform: scale(1.08) !important; box-shadow: 0 4px 20px rgba(229,9,20,0.5) !important; }
 .progressring-spinner { border-top-color: var(--accent) !important; }
 .modalBackdrop { background: rgba(0,0,0,0.8) !important; }
+
+/* Remove borda vermelha do card em hover/foco (moldura transparente) */
+.libraryDocument .card:hover .cardScalable,
+.libraryDocument .card:focus .cardScalable { border-color: transparent !important; }
