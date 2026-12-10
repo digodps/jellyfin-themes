@@ -4,7 +4,7 @@
 .libraryDocument, body, html {
   background-color: #050508 !important;
   background: linear-gradient(to bottom, rgba(5,5,8,0.3) 0%, rgba(5,5,8,0.1) 30%, transparent 100%),
-    url('https://raw.githubusercontent.com/digodps/jellyfin-themes/main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
+    url('https://cdn.jsdelivr.net/gh/digodps/jellyfin-themes@main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
 }
 
 /* === Section Titles === */
