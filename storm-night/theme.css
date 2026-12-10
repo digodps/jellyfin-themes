@@ -1,9 +1,10 @@
 /* Storm Night Theme for Jellyfin 12.4 (ZimaOS) */
 
-/* === Dark Forest Background === */
+/* === Dark Forest Background with Storm Gradient === */
 .libraryDocument, body, html {
   background-color: #050508 !important;
-  background: url('https://raw.githubusercontent.com/digodps/jellyfin-themes/main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
+  background: linear-gradient(to bottom, rgba(5,5,8,0.6) 0%, rgba(5,5,8,0.2) 30%, rgba(5,5,8,0.05) 55%, transparent 100%),
+    url('https://raw.githubusercontent.com/digodps/jellyfin-themes/main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
 }
 
 /* === Section Titles === */
