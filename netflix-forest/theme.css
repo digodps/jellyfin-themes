@@ -20,27 +20,51 @@
 .defaultCardBackground { opacity: 0.08 !important; }
 .blurhash-canvas { border-radius: var(--rounding) !important; }
 
-/* === TV NAVBAR - Solid opaque bar, white text === */
+/* === Header (desktop browser) === */
 .skinHeader {
-  background: #0a050d !important;
-  border-bottom: 2px solid rgba(229,9,20,0.6) !important;
+  background: linear-gradient(to bottom, #0a050d 0%, rgba(10,5,13,0.85) 100%) !important;
+  border-bottom: 2px solid rgba(229,9,20,0.5) !important;
   color: #ffffff !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
 }
-.skinHeader::before { display: none !important; }
-.skinHeader::after { display: none !important; }
-.skinHeader-withBackground { background: #0a050d !important; }
+.skinHeader-withBackground {
+  background: linear-gradient(to bottom, #0a050d 0%, rgba(10,5,13,0.85) 100%) !important;
+}
 .skinHeader-body { color: #ffffff !important; }
 .headerTop { color: #ffffff !important; }
 .appHeader { color: #ffffff !important; }
-.headerLogo { color: #ffffff !important; }
-.mainDrawerHeader { background: #0a050d !important; }
-.drawerHeaderButton { color: #ffffff !important; }
 .emby-button { color: #ffffff !important; }
 
+/* === TV NAVBAR (ZimaOS bottom nav) === */
+.emby-navbar {
+  background: linear-gradient(to top, rgba(229,9,20,0.3) 0%, rgba(10,5,13,0.95) 40%, rgba(10,5,13,0.98) 100%) !important;
+  border-top: 2px solid rgba(229,9,20,0.6) !important;
+  color: #ffffff !important;
+}
+.emby-navbar-header { display: none !important; }
+.emby-tabs-container { background: transparent !important; }
+.emby-tabs-slider { background: transparent !important; }
+.emby-tab-button {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 0 10px rgba(229,9,20,0.4), 0 1px 4px rgba(0,0,0,1) !important;
+}
+.emby-tab-button:hover {
+  color: #ffffff !important;
+  background: rgba(229,9,20,0.2) !important;
+}
+.emby-tab-button-active {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 15px rgba(229,9,20,0.8), 0 0 5px rgba(229,9,20,0.5), 0 1px 4px rgba(0,0,0,1) !important;
+}
+.emby-tab-button-active::after {
+  background: var(--accent) !important;
+  box-shadow: 0 0 8px rgba(229,9,20,0.7) !important;
+}
+
+/* Nav menu options */
 .navMenuOption {
   color: #ffffff !important;
   transition: all 0.2s ease !important;
@@ -53,33 +77,7 @@
   background: rgba(229,9,20,0.25) !important;
 }
 
-.emby-tab-button {
-  color: #ffffff !important;
-  font-weight: 600 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 1px !important;
-  border-radius: var(--rounding) !important;
-  padding: 8px 16px !important;
-  transition: all 0.2s ease !important;
-  text-shadow: 0 1px 4px rgba(0,0,0,1) !important;
-}
-.emby-tab-button:hover {
-  color: #ffffff !important;
-  background: rgba(229,9,20,0.2) !important;
-}
-.emby-tab-button-active {
-  color: var(--accent) !important;
-  font-weight: 700 !important;
-  background: rgba(229,9,20,0.15) !important;
-  text-shadow: 0 0 10px rgba(229,9,20,0.5), 0 1px 4px rgba(0,0,0,1) !important;
-}
-.emby-tab-button-active::after {
-  background: var(--accent) !important;
-  height: 3px !important;
-  border-radius: 3px !important;
-  box-shadow: 0 0 8px rgba(229,9,20,0.7) !important;
-}
-
+/* Header buttons */
 .paper-icon-button-light { color: #ffffff !important; }
 .paper-icon-button-light:hover:not(:disabled) {
   color: var(--accent) !important;
@@ -87,13 +85,13 @@
   border-radius: 50% !important;
 }
 
+/* ZimaOS logo */
 .appCommandMenu, .appMenuButton { color: #ffffff !important; }
-.zimaLogo, .appLogo { color: #ffffff !important; }
 .headerLeft, .headerRight { color: #ffffff !important; }
 .headerUserButton { color: #ffffff !important; }
 .avatar { border: 2px solid var(--accent) !important; }
 
-/* Section Titles */
+/* === Section Titles === */
 .sectionTitle {
   color: #ffffff !important; font-weight: 700 !important; font-size: 24px !important;
   border-left: 3px solid var(--accent) !important; padding-left: 12px !important;
@@ -106,7 +104,7 @@
 .sectionTitleContainer { padding-left: 0 !important; }
 .section0 { padding-top: 10px !important; }
 
-/* Cards */
+/* === Cards === */
 .card {
   border-radius: var(--rounding) !important; overflow: hidden !important;
   transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0s 0.3s !important;
@@ -138,11 +136,11 @@
 .cardText-first { opacity: 1 !important; background: none !important; font-weight: 700 !important; color: white !important; font-size: 16px !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
 .cardText-secondary { opacity: 1 !important; color: rgba(255,255,255,0.6) !important; }
 
-/* Buttons */
+/* === Buttons === */
 button, .emby-button { border-radius: var(--rounding) !important; transition: all 0.2s ease !important; }
 button:hover, .emby-button:hover { box-shadow: 0 2px 12px rgba(229,9,20,0.5) !important; }
 
-/* Scrollbar */
+/* === Scrollbar === */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #050205 !important; }
 ::-webkit-scrollbar-thumb { background: #1a0a10 !important; border-radius: 4px !important; }
@@ -150,19 +148,19 @@ button:hover, .emby-button:hover { box-shadow: 0 2px 12px rgba(229,9,20,0.5) !im
 ::selection { background: var(--accent) !important; color: white !important; }
 ::-moz-selection { background: var(--accent) !important; color: white !important; }
 
-/* Items */
+/* === Items === */
 .itemsContainer { margin: 0 -6px !important; padding: 0 6px !important; }
 .scrollSlider { padding: 4px 0 !important; }
 
-/* Dialogs */
+/* === Dialogs === */
 .dialog { border-radius: var(--rounding) !important; background: rgba(5,2,5,0.97) !important; border: 1px solid rgba(229,9,20,0.25) !important; }
 .mainDrawer { background: rgba(5,2,5,0.97) !important; border-right: 1px solid rgba(229,9,20,0.25) !important; }
 
-/* Progress bars */
+/* === Progress bars === */
 .itemProgressBar { background: #150a10 !important; border-radius: 2px !important; height: 4px !important; }
 .itemProgressBarForeground { background: var(--accent) !important; border-radius: 2px !important; }
 
-/* Text */
+/* === Text === */
 h1, h2, h3, h4, h5, h6 { font-weight: 700 !important; color: #ffffff !important; }
 p, span, div { color: rgba(255,255,255,0.9) !important; }
 a, a:visited { color: rgba(255,255,255,0.9) !important; text-decoration: none !important; }
@@ -170,7 +168,7 @@ a:hover { color: var(--accent) !important; }
 .sectionTitleTextButton { color: rgba(255,255,255,0.7) !important; transition: color 0.2s ease !important; }
 .sectionTitleTextButton:hover { color: var(--accent) !important; }
 
-/* Card overlay */
+/* === Card overlay === */
 .cardOverlayButton { border-radius: 50% !important; }
 .cardOverlayButton[data-action="resume"] { border: 2px solid var(--accent) !important; }
 .cardOverlayContainer { background-color: rgba(0,0,0,0.5) !important; }
