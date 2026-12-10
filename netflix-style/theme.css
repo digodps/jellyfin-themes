@@ -213,146 +213,310 @@ a:hover { color: var(--accent) !important; }
   box-shadow: 0 4px 16px rgba(229, 9, 20, 0.4) !important;
 }
 
-/* === Animated Lightning Background === */
+/* === Storm Background === */
 .libraryDocument, body, html {
-  background-color: var(--dark-bg) !important;
-  background: var(--dark-bg) !important;
+  background-color: #050508 !important;
+  background: linear-gradient(180deg, #0a0a12 0%, #08080f 50%, #050508 100%) !important;
   overflow-x: hidden !important;
 }
 
-/* Lightning overlay - full-screen behind all content */
-#jellyfin-lightning-overlay {
+/* Storm container - full screen behind everything */
+#jellyfin-storm-overlay {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   pointer-events: none !important;
-  z-index: 9999 !important;
-  opacity: 0 !important;
-  background:
-    /* Main bolt: thick diagonal streak */
-    linear-gradient(100deg,
-      transparent 0%,
-      transparent 8%,
-      rgba(255,255,255,0.04) 8.2%,
-      rgba(255,255,255,0.12) 8.5%,
-      rgba(255,255,255,0.22) 9%,
-      rgba(255,255,255,0.15) 9.3%,
-      rgba(255,255,255,0.06) 9.5%,
-      transparent 9.8%,
-      transparent 14%,
-      rgba(255,255,255,0.05) 14.2%,
-      rgba(255,255,255,0.12) 14.5%,
-      rgba(255,255,255,0.18) 14.8%,
-      rgba(255,255,255,0.08) 15.1%,
-      transparent 15.4%,
-      transparent 60%,
-      rgba(255,255,255,0.04) 60.2%,
-      rgba(255,255,255,0.10) 60.5%,
-      rgba(255,255,255,0.16) 60.8%,
-      rgba(255,255,255,0.08) 61.1%,
-      transparent 61.4%
-    ),
-    /* Secondary bolt: thinner, offset */
-    linear-gradient(110deg,
-      transparent 0%,
-      transparent 30%,
-      rgba(255,255,255,0.03) 30.2%,
-      rgba(255,255,255,0.08) 30.5%,
-      rgba(255,255,255,0.14) 30.8%,
-      rgba(255,255,255,0.06) 31.2%,
-      transparent 31.5%,
-      transparent 50%,
-      rgba(255,255,255,0.04) 50.3%,
-      rgba(255,255,255,0.10) 50.6%,
-      rgba(255,255,255,0.16) 51%,
-      rgba(255,255,255,0.06) 51.3%,
-      transparent 51.6%,
-      transparent 90%
-    ),
-    /* Tertiary bolt: faint, long */
-    linear-gradient(95deg,
-      transparent 0%,
-      transparent 45%,
-      rgba(255,255,255,0.03) 45.3%,
-      rgba(255,255,255,0.08) 45.6%,
-      rgba(255,255,255,0.12) 45.9%,
-      rgba(255,255,255,0.04) 46.2%,
-      transparent 46.5%,
-      transparent 80%
-    ),
-    /* Glow halos at bolt positions */
-    radial-gradient(ellipse at 15% 25%, rgba(255,255,255,0.06) 0%, transparent 3%),
-    radial-gradient(ellipse at 55% 55%, rgba(255,255,255,0.04) 0%, transparent 2%),
-    radial-gradient(ellipse at 75% 80%, rgba(255,255,255,0.05) 0%, transparent 2%);
-  animation: lightningFlash 7s ease-in-out infinite;
+  z-index: 9998 !important;
+  overflow: hidden !important;
 }
 
-@keyframes lightningFlash {
-  0%, 100% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  38% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  39% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1.01);
-  }
-  39.5% {
-    opacity: 0.5;
-    transform: translate(-2%, -1%) scale(1.02);
-  }
-  40% {
-    opacity: 0.08;
-    transform: translate(0, 0) scale(1);
-  }
-  41% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  60% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  61% {
-    opacity: 0.6;
-    transform: translate(1%, 1%) scale(1.01);
-  }
-  62% {
-    opacity: 0.15;
-    transform: translate(0, 0) scale(1);
-  }
-  63% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-/* Ambient screen flash - soft full-screen glow */
-#jellyfin-lightning-overlay::after {
+/* Dark cloud layers at top */
+#jellyfin-storm-overlay::before {
   content: '' !important;
+  position: absolute !important;
+  top: -20% !important;
+  left: -10% !important;
+  width: 120% !important;
+  height: 50% !important;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(15,15,25,0.95) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 20%, rgba(10,10,20,0.9) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 35%, rgba(18,18,28,0.92) 0%, transparent 50%),
+    radial-gradient(ellipse at 35% 50%, rgba(12,12,22,0.88) 0%, transparent 40%),
+    radial-gradient(ellipse at 65% 45%, rgba(14,14,24,0.9) 0%, transparent 42%);
+  animation: cloudDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-2%) translateY(1%) scale(1); }
+  50% { transform: translateX(1%) translateY(-1%) scale(1.02); }
+  100% { transform: translateX(-1%) translateY(0%) scale(1.01); }
+}
+
+/* Cloud bottom layer */
+#jellyfin-storm-overlay::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: -30% !important;
+  left: -10% !important;
+  width: 120% !important;
+  height: 50% !important;
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(12,12,20,0.9) 0%, transparent 45%),
+    radial-gradient(ellipse at 70% 60%, rgba(10,10,18,0.85) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(15,15,25,0.88) 0%, transparent 40%);
+  animation: cloudDriftBottom 25s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDriftBottom {
+  0% { transform: translateX(1%) translateY(-1%) scale(1.01); }
+  100% { transform: translateX(-2%) translateY(1%) scale(1); }
+}
+
+/* Lightning bolts container */
+.storm-bolt {
+  position: absolute !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+}
+
+/* Main bolt 1 */
+.storm-bolt:nth-child(1) {
+  background:
+    /* Primary strike path */
+    linear-gradient(92deg,
+      transparent 0%,
+      transparent 5%,
+      rgba(200,210,255,0.03) 5.2%,
+      rgba(200,210,255,0.08) 5.5%,
+      rgba(220,230,255,0.18) 5.8%,
+      rgba(255,255,255,0.3) 6%,
+      rgba(220,230,255,0.2) 6.2%,
+      rgba(200,210,255,0.12) 6.4%,
+      transparent 6.6%,
+      transparent 8%,
+      rgba(200,210,255,0.04) 8.2%,
+      rgba(220,230,255,0.12) 8.5%,
+      rgba(255,255,255,0.25) 8.8%,
+      rgba(220,230,255,0.15) 9%,
+      transparent 9.3%,
+      transparent 25%,
+      rgba(200,210,255,0.03) 25.2%,
+      rgba(220,230,255,0.1) 25.5%,
+      rgba(255,255,255,0.2) 25.8%,
+      rgba(200,210,255,0.12) 26%,
+      transparent 26.3%,
+      transparent 45%,
+      rgba(200,210,255,0.04) 45.2%,
+      rgba(220,230,255,0.14) 45.5%,
+      rgba(255,255,255,0.28) 45.8%,
+      rgba(220,230,255,0.18) 46%,
+      transparent 46.3%,
+      transparent 65%,
+      rgba(200,210,255,0.03) 65.2%,
+      rgba(220,230,255,0.1) 65.5%,
+      rgba(255,255,255,0.2) 65.8%,
+      rgba(200,210,255,0.12) 66%,
+      transparent 66.3%
+    ),
+    /* Branch 1 from main */
+    linear-gradient(78deg,
+      transparent 30%,
+      transparent 31%,
+      rgba(200,210,255,0.04) 31.2%,
+      rgba(220,230,255,0.1) 31.5%,
+      rgba(255,255,255,0.18) 31.8%,
+      rgba(220,230,255,0.08) 32%,
+      transparent 32.3%,
+      transparent 50%
+    ),
+    /* Branch 2 from main */
+    linear-gradient(105deg,
+      transparent 55%,
+      transparent 55.5%,
+      rgba(200,210,255,0.03) 55.7%,
+      rgba(220,230,255,0.08) 56%,
+      rgba(255,255,255,0.15) 56.3%,
+      rgba(200,210,255,0.06) 56.6%,
+      transparent 57%,
+      transparent 70%
+    ),
+    /* Glow at strike points */
+    radial-gradient(ellipse at 25% 20%, rgba(180,200,255,0.06) 0%, transparent 4%),
+    radial-gradient(ellipse at 60% 50%, rgba(180,200,255,0.05) 0%, transparent 3%),
+    radial-gradient(ellipse at 85% 80%, rgba(180,200,255,0.04) 0%, transparent 3%);
+  animation: boltFlash1 9s ease-in-out infinite;
+}
+
+@keyframes boltFlash1 {
+  0%, 100% { opacity: 0; transform: translateX(0) scale(1); }
+  20% { opacity: 0; }
+  20.5% { opacity: 1; transform: scale(1.01); }
+  21% { opacity: 0.4; transform: scale(1); }
+  21.5% { opacity: 0; transform: scale(1); }
+  55% { opacity: 0; }
+  55.5% { opacity: 0.7; transform: scale(1.01); }
+  56% { opacity: 0.2; transform: scale(1); }
+  56.5% { opacity: 0; }
+}
+
+/* Secondary bolt */
+.storm-bolt:nth-child(2) {
+  background:
+    linear-gradient(98deg,
+      transparent 0%,
+      transparent 15%,
+      rgba(200,210,255,0.03) 15.2%,
+      rgba(220,230,255,0.08) 15.5%,
+      rgba(255,255,255,0.18) 15.8%,
+      rgba(200,210,255,0.12) 16%,
+      transparent 16.3%,
+      transparent 35%,
+      rgba(200,210,255,0.04) 35.2%,
+      rgba(220,230,255,0.12) 35.5%,
+      rgba(255,255,255,0.22) 35.8%,
+      rgba(200,210,255,0.1) 36%,
+      transparent 36.3%,
+      transparent 55%
+    ),
+    radial-gradient(ellipse at 40% 35%, rgba(180,200,255,0.05) 0%, transparent 3%);
+  animation: boltFlash2 13s ease-in-out infinite;
+}
+
+@keyframes boltFlash2 {
+  0%, 100% { opacity: 0; }
+  38% { opacity: 0; }
+  38.5% { opacity: 0.8; }
+  39% { opacity: 0.3; }
+  39.5% { opacity: 0; }
+  78% { opacity: 0; }
+  78.5% { opacity: 0.5; }
+  79% { opacity: 0; }
+}
+
+/* Tertiary bolt */
+.storm-bolt:nth-child(3) {
+  background:
+    linear-gradient(105deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(200,210,255,0.03) 40.2%,
+      rgba(220,230,255,0.06) 40.5%,
+      rgba(255,255,255,0.14) 40.8%,
+      rgba(200,210,255,0.08) 41%,
+      transparent 41.3%,
+      transparent 60%
+    );
+  animation: boltFlash3 16s ease-in-out infinite;
+}
+
+@keyframes boltFlash3 {
+  0%, 100% { opacity: 0; }
+  52% { opacity: 0; }
+  52.5% { opacity: 0.6; }
+  53% { opacity: 0.2; }
+  53.5% { opacity: 0; }
+}
+
+/* Rain streaks */
+.storm-rain {
+  position: absolute !important;
+  top: -10% !important;
+  width: 100% !important;
+  height: 120% !important;
+  background:
+    /* Rain drops - multiple vertical streaks */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(180,190,220,0.02) 40px,
+      rgba(180,190,220,0.04) 42px,
+      transparent 42px,
+      transparent 80px
+    );
+  animation: rainFall 0.8s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(80px); }
+}
+
+/* Secondary rain layer (slower, fainter) */
+.storm-rain:nth-child(5) {
+  background:
+    repeating-linear-gradient(
+      2deg,
+      transparent,
+      transparent 60px,
+      rgba(180,190,220,0.015) 60px,
+      rgba(180,190,220,0.03) 62px,
+      transparent 62px,
+      transparent 100px
+    );
+  animation: rainFall 1.2s linear infinite;
+  opacity: 0.25;
+  left: 5% !important;
+  width: 90% !important;
+}
+
+/* Ambient thunder glow - full screen */
+.storm-glow {
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  background: radial-gradient(ellipse at 40% 30%, rgba(255,255,255,0.12) 0%, transparent 40%);
-  animation: screenFlash 7s ease-in-out infinite;
+  opacity: 0 !important;
+  background:
+    radial-gradient(ellipse at 35% 25%, rgba(150,170,255,0.08) 0%, transparent 35%),
+    radial-gradient(ellipse at 65% 55%, rgba(150,170,255,0.06) 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 50%, rgba(200,210,255,0.04) 0%, transparent 50%);
+  animation: thunderGlow 10s ease-in-out infinite;
 }
 
-@keyframes screenFlash {
+@keyframes thunderGlow {
   0%, 100% { opacity: 0; }
-  38% { opacity: 0; }
-  39% { opacity: 0.8; }
-  39.5% { opacity: 0.3; }
-  40% { opacity: 0; }
-  60% { opacity: 0; }
-  61% { opacity: 0.5; }
-  62% { opacity: 0; }
+  20% { opacity: 0; }
+  20.5% { opacity: 1; }
+  21% { opacity: 0.3; }
+  21.5% { opacity: 0; }
+  55% { opacity: 0; }
+  55.5% { opacity: 0.7; }
+  56% { opacity: 0.2; }
+  56.5% { opacity: 0; }
+  78% { opacity: 0; }
+  78.5% { opacity: 0.5; }
+  79% { opacity: 0; }
+  52% { opacity: 0; }
+  52.5% { opacity: 0.6; }
+  53% { opacity: 0; }
+}
+
+/* Subtle fog/mist at bottom */
+.storm-mist {
+  position: absolute !important;
+  bottom: -10% !important;
+  left: -5% !important;
+  width: 110% !important;
+  height: 30% !important;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(15,15,25,0.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(12,12,20,0.5) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(18,18,30,0.55) 0%, transparent 48%);
+  animation: mistDrift 30s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0% { transform: translateX(-2%); opacity: 0.6; }
+  50% { transform: translateX(1%); opacity: 0.8; }
+  100% { transform: translateX(-1%); opacity: 0.7; }
 }
 
 /* === Background containers === */
