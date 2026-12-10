@@ -213,6 +213,114 @@ a:hover { color: var(--accent) !important; }
   box-shadow: 0 4px 16px rgba(229, 9, 20, 0.4) !important;
 }
 
+/* === Animated Lightning Background === */
+.libraryDocument, body, html {
+  background-color: var(--dark-bg) !important;
+  background: var(--dark-bg) !important;
+  overflow-x: hidden !important;
+}
+.backgroundContainer,
+.skinBody,
+.mainAnimatedPages {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.backgroundContainer::before,
+.skinBody::before {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  background: transparent !important;
+}
+/* Lightning flash overlay */
+.backgroundContainer::after,
+.skinBody::after {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  opacity: 0 !important;
+  background: radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.12) 0%, transparent 60%) !important;
+  animation: lightningFlash 8s ease-in-out infinite;
+}
+@keyframes lightningFlash {
+  0%, 100% { opacity: 0; }
+  42% { opacity: 0; }
+  43% { opacity: 1; }
+  44% { opacity: 0.3; }
+  45% { opacity: 0.8; }
+  46% { opacity: 0; }
+  47% { opacity: 0.4; }
+  48% { opacity: 0; }
+  55% { opacity: 0; }
+  55.5% { opacity: 0.6; }
+  56% { opacity: 0; }
+}
+/* Lightning bolt streaks */
+.backgroundContainer::before {
+  content: '' !important;
+  position: fixed !important;
+  top: -50% !important;
+  left: -50% !important;
+  width: 200% !important;
+  height: 200% !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  background:
+    linear-gradient(105deg, transparent 45%, rgba(255,255,255,0.03) 45.5%, rgba(255,255,255,0.06) 46%, transparent 46.5%),
+    linear-gradient(95deg, transparent 60%, rgba(255,255,255,0.02) 60.3%, rgba(255,255,255,0.05) 60.6%, transparent 61%),
+    linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.025) 25.2%, rgba(255,255,255,0.04) 25.5%, transparent 25.8%);
+  background-size: 100% 100% !important;
+  animation: lightningStreak 12s ease-in-out infinite;
+}
+@keyframes lightningStreak {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-10%) translateY(5%) rotate(0deg) scale(1);
+  }
+  30% {
+    opacity: 0;
+    transform: translateX(-10%) translateY(5%) rotate(0deg) scale(1);
+  }
+  31% {
+    opacity: 1;
+    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1.02);
+  }
+  33% {
+    opacity: 0.5;
+    transform: translateX(5%) translateY(-2%) rotate(0.5deg) scale(1);
+  }
+  35% {
+    opacity: 0;
+    transform: translateX(10%) translateY(-5%) rotate(0deg) scale(0.98);
+  }
+  70% {
+    opacity: 0;
+    transform: translateX(10%) translateY(-5%) rotate(0deg) scale(0.98);
+  }
+  71% {
+    opacity: 0.8;
+    transform: translateX(5%) translateY(-2%) rotate(-0.5deg) scale(1.01);
+  }
+  73% {
+    opacity: 0.3;
+    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
+  }
+  75% {
+    opacity: 0;
+    transform: translateX(-5%) translateY(2%) rotate(0deg) scale(0.99);
+  }
+}
+
 /* === Background containers === */
 .backgroundContainer { background-color: var(--dark-bg) !important; }
 .backgroundContainer.withBackdrop { background-color: var(--dark-bg) !important; opacity: 1 !important; }
