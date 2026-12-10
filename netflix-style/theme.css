@@ -219,146 +219,140 @@ a:hover { color: var(--accent) !important; }
   background: var(--dark-bg) !important;
   overflow-x: hidden !important;
 }
-.backgroundContainer,
-.skinBody,
-.mainAnimatedPages {
-  position: relative !important;
-  overflow: hidden !important;
-}
 
-/* Lightning bolts - multiple streaks */
-.backgroundContainer::before,
-.skinBody::before {
-  content: '' !important;
-  position: fixed !important;
-  top: -100% !important;
-  left: -100% !important;
-  width: 300% !important;
-  height: 300% !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-  background:
-    /* Bolt 1 - main diagonal */
-    linear-gradient(100deg,
-      transparent 0%,
-      transparent 15%,
-      rgba(255,255,255,0.08) 15.5%,
-      rgba(255,255,255,0.15) 16%,
-      rgba(255,255,255,0.08) 16.3%,
-      transparent 16.5%,
-      transparent 18%,
-      rgba(255,255,255,0.12) 18.3%,
-      rgba(255,255,255,0.2) 18.8%,
-      rgba(255,255,255,0.1) 19%,
-      transparent 19.5%,
-      transparent 85%,
-      rgba(255,255,255,0.06) 85.5%,
-      rgba(255,255,255,0.12) 86%,
-      rgba(255,255,255,0.06) 86.3%,
-      transparent 86.5%
-    ),
-    /* Bolt 2 - shorter secondary */
-    linear-gradient(110deg,
-      transparent 0%,
-      transparent 30%,
-      rgba(255,255,255,0.06) 30.5%,
-      rgba(255,255,255,0.1) 31%,
-      rgba(255,255,255,0.06) 31.3%,
-      transparent 31.6%,
-      transparent 40%,
-      rgba(255,255,255,0.08) 40.5%,
-      rgba(255,255,255,0.14) 41%,
-      rgba(255,255,255,0.08) 41.3%,
-      transparent 41.6%,
-      transparent 70%
-    ),
-    /* Bolt 3 - tertiary faint */
-    linear-gradient(95deg,
-      transparent 0%,
-      transparent 50%,
-      rgba(255,255,255,0.05) 50.5%,
-      rgba(255,255,255,0.1) 51%,
-      rgba(255,255,255,0.05) 51.3%,
-      transparent 51.6%,
-      transparent 75%
-    ),
-    /* Glow halos at bolt intersections */
-    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 2%),
-    radial-gradient(ellipse at 60% 55%, rgba(255,255,255,0.03) 0%, transparent 1.5%),
-    radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 1.5%);
-  background-size: 100% 100% !important;
-  animation: lightningBolt 6s ease-in-out infinite;
-}
-
-@keyframes lightningBolt {
-  0%, 100% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  40% {
-    opacity: 0;
-    transform: translate(2%, 3%) rotate(0.3deg) scale(1.01);
-  }
-  41% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  42% {
-    opacity: 0.6;
-    transform: translate(-1%, -1%) rotate(-0.2deg) scale(1.02);
-  }
-  43% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  65% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  66% {
-    opacity: 0.7;
-    transform: translate(1%, 1%) rotate(0.1deg) scale(1.01);
-  }
-  67% {
-    opacity: 0.2;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  68% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-}
-
-/* Ambient flash overlay - full screen flash */
-.backgroundContainer::after,
-.skinBody::after {
-  content: '' !important;
+/* Lightning overlay - full-screen behind all content */
+#jellyfin-lightning-overlay {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   pointer-events: none !important;
-  z-index: 2 !important;
+  z-index: 9999 !important;
   opacity: 0 !important;
   background:
-    radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.15) 0%, transparent 35%),
-    radial-gradient(ellipse at 70% 60%, rgba(255,255,255,0.1) 0%, transparent 30%),
-    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);
-  animation: ambientFlash 8s ease-in-out infinite;
+    /* Main bolt: thick diagonal streak */
+    linear-gradient(100deg,
+      transparent 0%,
+      transparent 8%,
+      rgba(255,255,255,0.04) 8.2%,
+      rgba(255,255,255,0.12) 8.5%,
+      rgba(255,255,255,0.22) 9%,
+      rgba(255,255,255,0.15) 9.3%,
+      rgba(255,255,255,0.06) 9.5%,
+      transparent 9.8%,
+      transparent 14%,
+      rgba(255,255,255,0.05) 14.2%,
+      rgba(255,255,255,0.12) 14.5%,
+      rgba(255,255,255,0.18) 14.8%,
+      rgba(255,255,255,0.08) 15.1%,
+      transparent 15.4%,
+      transparent 60%,
+      rgba(255,255,255,0.04) 60.2%,
+      rgba(255,255,255,0.10) 60.5%,
+      rgba(255,255,255,0.16) 60.8%,
+      rgba(255,255,255,0.08) 61.1%,
+      transparent 61.4%
+    ),
+    /* Secondary bolt: thinner, offset */
+    linear-gradient(110deg,
+      transparent 0%,
+      transparent 30%,
+      rgba(255,255,255,0.03) 30.2%,
+      rgba(255,255,255,0.08) 30.5%,
+      rgba(255,255,255,0.14) 30.8%,
+      rgba(255,255,255,0.06) 31.2%,
+      transparent 31.5%,
+      transparent 50%,
+      rgba(255,255,255,0.04) 50.3%,
+      rgba(255,255,255,0.10) 50.6%,
+      rgba(255,255,255,0.16) 51%,
+      rgba(255,255,255,0.06) 51.3%,
+      transparent 51.6%,
+      transparent 90%
+    ),
+    /* Tertiary bolt: faint, long */
+    linear-gradient(95deg,
+      transparent 0%,
+      transparent 45%,
+      rgba(255,255,255,0.03) 45.3%,
+      rgba(255,255,255,0.08) 45.6%,
+      rgba(255,255,255,0.12) 45.9%,
+      rgba(255,255,255,0.04) 46.2%,
+      transparent 46.5%,
+      transparent 80%
+    ),
+    /* Glow halos at bolt positions */
+    radial-gradient(ellipse at 15% 25%, rgba(255,255,255,0.06) 0%, transparent 3%),
+    radial-gradient(ellipse at 55% 55%, rgba(255,255,255,0.04) 0%, transparent 2%),
+    radial-gradient(ellipse at 75% 80%, rgba(255,255,255,0.05) 0%, transparent 2%);
+  animation: lightningFlash 7s ease-in-out infinite;
 }
 
-@keyframes ambientFlash {
+@keyframes lightningFlash {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  38% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  39% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.01);
+  }
+  39.5% {
+    opacity: 0.5;
+    transform: translate(-2%, -1%) scale(1.02);
+  }
+  40% {
+    opacity: 0.08;
+    transform: translate(0, 0) scale(1);
+  }
+  41% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  60% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  61% {
+    opacity: 0.6;
+    transform: translate(1%, 1%) scale(1.01);
+  }
+  62% {
+    opacity: 0.15;
+    transform: translate(0, 0) scale(1);
+  }
+  63% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Ambient screen flash - soft full-screen glow */
+#jellyfin-lightning-overlay::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: radial-gradient(ellipse at 40% 30%, rgba(255,255,255,0.12) 0%, transparent 40%);
+  animation: screenFlash 7s ease-in-out infinite;
+}
+
+@keyframes screenFlash {
   0%, 100% { opacity: 0; }
+  38% { opacity: 0; }
+  39% { opacity: 0.8; }
+  39.5% { opacity: 0.3; }
   40% { opacity: 0; }
-  41% { opacity: 1; }
-  41.5% { opacity: 0.5; }
-  42% { opacity: 0.15; }
-  43% { opacity: 0; }
-  65% { opacity: 0; }
-  66% { opacity: 0.8; }
-  67% { opacity: 0.3; }
-  68% { opacity: 0; }
+  60% { opacity: 0; }
+  61% { opacity: 0.5; }
+  62% { opacity: 0; }
 }
 
 /* === Background containers === */
