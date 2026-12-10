@@ -1,0 +1,174 @@
+/* Storm Night Theme for Jellyfin 12.4 (ZimaOS) */
+
+/* === Dark Forest Background === */
+.libraryDocument, body, html {
+  background-color: #050508 !important;
+  background: url('https://raw.githubusercontent.com/digodps/jellyfin-themes/main/storm-night/forest.jpg') center/cover no-repeat fixed !important;
+}
+
+/* === Dark overlay to keep cards readable === */
+.backgroundContainer,
+.skinBody,
+.mainAnimatedPages {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.backgroundContainer::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(5,5,10,0.6) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+/* === Storm Container - full screen === */
+#jellyfin-storm-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 9998 !important;
+  overflow: hidden !important;
+}
+
+/* === Dark Clouds === */
+#jellyfin-storm-overlay::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -30% !important;
+  left: -10% !important;
+  width: 120% !important;
+  height: 40% !important;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(8,8,15,0.9) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 10%, rgba(10,10,18,0.85) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 25%, rgba(12,12,22,0.8) 0%, transparent 50%);
+  animation: cloudDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-2%) translateY(1%); }
+  100% { transform: translateX(2%) translateY(-1%); }
+}
+
+/* === Lightning flashes in random positions === */
+#jellyfin-storm-overlay::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(180,200,255,0.1) 0%, transparent 30%),
+    radial-gradient(ellipse at 65% 45%, rgba(180,200,255,0.08) 0%, transparent 25%),
+    radial-gradient(ellipse at 40% 75%, rgba(180,200,255,0.06) 0%, transparent 20%),
+    radial-gradient(ellipse at 75% 80%, rgba(180,200,255,0.07) 0%, transparent 22%);
+  opacity: 0 !important;
+  animation: thunderFlash 8s ease-in-out infinite;
+}
+
+@keyframes thunderFlash {
+  0%, 100% { opacity: 0; }
+  14% { opacity: 0; }
+  16% { opacity: 1; }
+  17% { opacity: 0.4; }
+  18% { opacity: 0; }
+}
+
+/* === Section Titles === */
+.sectionTitle {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  border-left: 3px solid rgba(180,200,255,0.5) !important;
+  padding-left: 12px !important;
+  margin-bottom: 16px !important;
+  padding-top: 20px !important;
+  margin-top: 0 !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8) !important;
+}
+.sectionTitle-cards {
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  font-size: 28px !important;
+}
+
+/* === Cards === */
+.card {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  margin: 6px !important;
+}
+.card:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9) !important;
+}
+.cardBox {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+.cardText {
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 10px !important;
+}
+.card:hover .cardText {
+  opacity: 1 !important;
+}
+
+/* === Navigation Bar === */
+.skinHeader {
+  background: linear-gradient(to bottom, rgba(5,5,10,0.95) 0%, rgba(5,5,10,0.8) 100%) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* === Buttons === */
+button, .emby-button {
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #111 !important; }
+::-webkit-scrollbar-thumb { background: #333 !important; border-radius: 4px !important; }
+::-webkit-scrollbar-thumb:hover { background: rgba(180,200,255,0.3) !important; }
+
+/* === Dialogs === */
+.dialog {
+  border-radius: 8px !important;
+  background: rgba(15,15,20,0.95) !important;
+}
+.mainDrawer {
+  background: rgba(10,10,15,0.95) !important;
+}
+
+/* === Progress bars === */
+.itemProgressBar {
+  background: #333 !important;
+  border-radius: 2px !important;
+  height: 4px !important;
+}
+.itemProgressBarForeground {
+  background: rgba(180,200,255,0.7) !important;
+  border-radius: 2px !important;
+}
+
+/* === Text === */
+h1, h2, h3, h4, h5, h6 { font-weight: 700 !important; color: #ffffff !important; }
+p, span, div { color: rgba(255,255,255,0.85) !important; }
+a, a:visited { color: rgba(255,255,255,0.85) !important; text-decoration: none !important; }
+a:hover { color: rgba(180,200,255,0.9) !important; }
