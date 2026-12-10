@@ -1,26 +1,26 @@
 /* Netflix Forest Theme for Jellyfin 12.4 (ZimaOS) */
-/* Netflix layout + Dark forest background */
+/* Netflix layout + Dark anime city background (Demon Slayer vibes) */
 
 :root {
   --accent: #e50914 !important;
   --accent-hover: #ff1a25 !important;
-  --dark-bg: #050508 !important;
-  --card-bg: #0a0a12 !important;
+  --dark-bg: #0a0508 !important;
+  --card-bg: #0a0a0c !important;
   --rounding: 8px !important;
 }
 
-/* === Forest Background (on body/html only - no z-index issues) === */
+/* === Background - dark rainy city neon street (1920x3178 vertical) === */
 .libraryDocument, body, html {
-  background-color: #050508 !important;
-  background: linear-gradient(to bottom, rgba(3,3,8,0.6) 0%, rgba(3,3,8,0.2) 30%, rgba(3,3,8,0.05) 60%, transparent 100%),
-    url('https://cdn.jsdelivr.net/gh/digodps/jellyfin-themes@main/netflix-forest/forest.jpg') center/cover no-repeat fixed !important;
+  background-color: #0a0508 !important;
+  background: linear-gradient(to bottom, rgba(10,5,8,0.7) 0%, rgba(10,5,8,0.3) 20%, rgba(10,5,8,0.15) 50%, rgba(10,5,8,0.3) 70%, rgba(10,5,8,0.7) 100%),
+    url('https://images.pexels.com/photos/10586614/pexels-photo-10586614.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat fixed !important;
   overflow-x: hidden !important;
 }
 
-/* === Background containers - transparent to show forest === */
+/* === Background containers - transparent to show anime city === */
 .backgroundContainer {
   background: transparent !important;
-  background-color: rgba(0,0,0,0.1) !important;
+  background-color: rgba(0,0,0,0.15) !important;
 }
 .backgroundContainer.withBackdrop {
   background: transparent !important;
@@ -39,13 +39,14 @@
   margin-bottom: 16px !important;
   padding-top: 20px !important;
   margin-top: 0 !important;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.9) !important;
+  text-shadow: 0 0 10px rgba(229,9,20,0.5), 0 2px 8px rgba(0,0,0,0.9) !important;
   letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
 }
 .sectionTitle-cards {
   font-weight: 800 !important;
   text-transform: uppercase !important;
-  letter-spacing: 1px !important;
+  letter-spacing: 2px !important;
   font-size: 28px !important;
 }
 .sectionTitleContainer-cards { padding-top: 0.5em !important; }
@@ -63,7 +64,7 @@
 .card:hover {
   transform: scale(1.15) !important;
   z-index: 100 !important;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(229,9,20,0.2) !important;
   transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0s 0s !important;
 }
 .cardBox {
@@ -90,7 +91,8 @@
   transition: opacity 0.3s ease 0.1s !important;
 }
 .card:hover .cardScalable {
-  border: 2px solid rgba(229, 9, 20, 0.6) !important;
+  border: 2px solid var(--accent) !important;
+  box-shadow: 0 0 15px rgba(229,9,20,0.3) !important;
 }
 
 /* Library section cards */
@@ -118,8 +120,8 @@
 
 /* === Navigation Bar === */
 .skinHeader {
-  background: linear-gradient(to bottom, rgba(3,3,8,0.98) 0%, rgba(3,3,8,0.85) 100%) !important;
-  border-bottom: 1px solid rgba(229, 9, 20, 0.2) !important;
+  background: linear-gradient(to bottom, rgba(10,5,8,0.98) 0%, rgba(10,5,8,0.85) 100%) !important;
+  border-bottom: 1px solid rgba(229, 9, 20, 0.25) !important;
   backdrop-filter: blur(15px) !important;
 }
 .navMenuOption {
@@ -131,6 +133,7 @@
 .navMenuOption:hover {
   color: white !important;
   background: rgba(229, 9, 20, 0.15) !important;
+  text-shadow: 0 0 8px rgba(229,9,20,0.3) !important;
 }
 
 .emby-tab-button {
@@ -150,11 +153,13 @@
   color: var(--accent) !important;
   font-weight: 700 !important;
   background: rgba(229, 9, 20, 0.1) !important;
+  text-shadow: 0 0 10px rgba(229,9,20,0.4) !important;
 }
 .emby-tab-button-active::after {
   background: var(--accent) !important;
   height: 3px !important;
   border-radius: 3px !important;
+  box-shadow: 0 0 8px rgba(229,9,20,0.6) !important;
 }
 
 /* === Buttons === */
@@ -173,9 +178,9 @@ button:hover, .emby-button:hover {
 
 /* === Scrollbar === */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #0a0a0a !important; }
-::-webkit-scrollbar-thumb { background: #2a2a3a !important; border-radius: 4px !important; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent) !important; }
+::-webkit-scrollbar-track { background: #0a0508 !important; }
+::-webkit-scrollbar-thumb { background: #2a1020 !important; border-radius: 4px !important; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent) !important; box-shadow: 0 0 6px rgba(229,9,20,0.5) !important; }
 
 /* === Selection === */
 ::selection { background: var(--accent) !important; color: white !important; }
@@ -188,18 +193,18 @@ button:hover, .emby-button:hover {
 /* === Dialogs === */
 .dialog {
   border-radius: var(--rounding) !important;
-  background: rgba(10,10,18,0.95) !important;
-  border: 1px solid rgba(229, 9, 20, 0.15) !important;
+  background: rgba(10,5,8,0.95) !important;
+  border: 1px solid rgba(229, 9, 20, 0.2) !important;
   backdrop-filter: blur(10px) !important;
 }
 .mainDrawer {
-  background: rgba(8,8,14,0.95) !important;
-  border-right: 1px solid rgba(229, 9, 20, 0.15) !important;
+  background: rgba(8,5,10,0.95) !important;
+  border-right: 1px solid rgba(229, 9, 20, 0.2) !important;
 }
 
 /* === Progress bars === */
 .itemProgressBar {
-  background: #1a1a2a !important;
+  background: #1a0a10 !important;
   border-radius: 2px !important;
   height: 4px !important;
 }
